@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing pages rebrand – case study · Oriane Van Loo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PG306KSZLY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PG306KSZLY');
+  </script>
+  <style>
+    /* ─── Additions for this case study only: before/after slider, motion clips, small screens ─── */
+    .ba { margin: 3rem -2rem; background: #0A0111; border-radius: 20px; border: 2px solid var(--fg); box-shadow: var(--shadow); padding: 1.75rem; }
+    .ba-frame { position: relative; border-radius: 12px; overflow: hidden; background: #fff; aspect-ratio: var(--ratio, 1440 / 1100); --pos: 50%; touch-action: pan-y; }
+    .ba-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; user-select: none; -webkit-user-drag: none; }
+    .ba-frame .ba-after { clip-path: inset(0 0 0 var(--pos)); }
+    .ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 0; border-left: 3px solid #fff; box-shadow: 0 0 0 1px rgba(10,1,17,.25); pointer-events: none; }
+    .ba-knob { position: absolute; top: 50%; left: 0; transform: translate(-50%,-50%); width: 46px; height: 46px; border-radius: 50%; background: var(--project-accent-bg); border: 2px solid var(--fg); box-shadow: var(--shadow-sm); display: grid; place-items: center; font-weight: 800; color: var(--fg); font-size: 1rem; letter-spacing: -2px; }
+    .ba-tag { position: absolute; top: 12px; font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: #fff; color: var(--fg); border: 2px solid var(--fg); border-radius: 999px; padding: .25rem .7rem; pointer-events: none; }
+    .ba-tag.b { left: 12px; } .ba-tag.a { right: 12px; background: var(--project-accent-bg); }
+    .ba input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+    .ba-frame:has(input:focus-visible) .ba-knob { outline: 3px solid #fff; outline-offset: 3px; }
+    .ba figcaption { font-size: 0.78rem; font-weight: 500; color: rgba(255,253,245,0.86); text-align: center; margin-top: 0.85rem; }
+    .clip { margin: 3rem -2rem; background: #0A0111; border-radius: 20px; border: 2px solid var(--fg); box-shadow: var(--shadow); padding: 1.75rem; }
+    .clip video { width: 100%; display: block; border-radius: 12px; background: #fff; }
+    .clip figcaption { font-size: 0.78rem; font-weight: 500; color: rgba(255,253,245,0.86); text-align: center; margin-top: 0.85rem; }
+    .clip-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: center; }
+    .clip-pair .phone { justify-self: center; width: min(100%, 290px); border: 6px solid #2a2333; border-radius: 34px; overflow: hidden; background: #fff; }
+    .clip-pair .phone video { border-radius: 0; }
+    .clip-pair p { color: rgba(255,253,245,0.86); font-size: .92rem; line-height: 1.7; margin: 0; }
+    .clip-pair p + p { margin-top: .8rem; }
+    .hmw { font-size: 1.15rem; line-height: 1.5; border-left: 4px solid var(--project-accent-bg); padding-left: 1rem; margin-top: 1.5rem; }
+    .compare-item figcaption.after { color: var(--fg); }
+    .compare-item figcaption.after::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--project-accent-bg); border: 2px solid var(--fg); margin-right: .45rem; vertical-align: 0; }
+    .compare-item img { aspect-ratio: 1440 / 1900; object-fit: cover; object-position: top; }
+    .rules { list-style: none; display: grid; gap: .6rem; margin: 1.25rem 0 0; }
+    .rules li { background: var(--card); border: 2px solid var(--fg); border-radius: 14px; box-shadow: var(--shadow-sm); padding: .85rem 1.1rem; font-size: .92rem; line-height: 1.6; }
+    .rules li b { font-weight: 700; }
+    .swatch { display: inline-block; width: .8em; height: .8em; border-radius: 3px; border: 1.5px solid var(--fg); vertical-align: -.05em; margin-right: .35rem; }
+    .process-steps.cols-2 { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 768px) { .process-steps.cols-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .ba, .clip { margin: 2rem 0; padding: 1rem; }
+      .clip-pair { grid-template-columns: 1fr; }
+      .ba-knob { width: 38px; height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .clip video { display: none; } .clip .still { display: block !important; } }
+  </style>
+</head>
+<body style="--project-accent-bg: #E873AE; --project-accent-dark: #2E0C22;">
+  <nav>
+    <a href="index.html" class="nav-logo">Oriane<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="project-hero">
+    <div class="hero-inner">
+      <a href="index.html#work" class="back-link">Back to work</a>
+      <p class="project-company">Rome2Rio · 2026</p>
+      <h1 class="project-title">Landing pages <em>rebrand</em></h1>
+      <p class="project-lead">9/10 visits to Rome2Rio start on one of our landing pages, which hadn’t kept up with the brand. I redesigned the homepage and eight landing page types with a new typeface, less pink, motion and more imagery.</p>
+      <div class="project-tags">
+        <span class="project-tag">Visual design</span>
+        <span class="project-tag">Typography</span>
+        <span class="project-tag">Motion</span>
+        <span class="project-tag">Brand</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="case-body">
+
+    <div class="role-strip">
+      <div class="role-cell">
+        <p class="role-cell-label">My role</p>
+        <p class="role-cell-value">Principal Designer</p>
+      </div>
+      <div class="role-cell">
+        <p class="role-cell-label">Scope</p>
+        <p class="role-cell-value">8 page types, 89% of landings</p>
+      </div>
+      <div class="role-cell">
+        <p class="role-cell-label">Status</p>
+        <p class="role-cell-value">Concepts, ready to test</p>
+      </div>
+    </div>
+
+    <section class="case-section">
+      <h2>The problem</h2>
+      <p>The homepage and landing pages looked dated: a lot of text, flat grey boxes and pink almost everywhere. That matters most on the A to B page, where 73% of visits start and about two thirds of our revenue comes from.</p>
+      <p>Prices, links, badges, buttons and headings were all pink, so nothing stood out and users couldn’t tell what to click first. The pages had no motion and very few photos, so there was little to inspire someone planning a trip.</p>
+      <p class="hmw"><strong>How might we</strong> make our homepage and landing pages feel like the new brand, inspire people to travel and make the next step obvious?</p>
+    </section>
+
+    <figure class="ba" style="--ratio: 1440 / 1180">
+      <div class="ba-frame">
+        <img src="img/lp-home-before.jpg" alt="Before: the homepage with an aerial road photo, a search box on the right and route stats below" loading="lazy">
+        <img class="ba-after" src="img/lp-home-after.jpg" alt="After: the new homepage with the search on the left and a large photo of Edinburgh, the top trip from London, on the right" loading="lazy">
+        <span class="ba-tag b">Before</span><span class="ba-tag a">After</span>
+        <span class="ba-line" aria-hidden="true"><span class="ba-knob">‹›</span></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+      </div>
+      <figcaption>The homepage. Drag to compare.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <h2>Choosing the typeface</h2>
+      <p>We had used Roboto for over ten years. It works, but it looks like the Android default and feels a bit robotic for a travel brand. I pitched a change in a five-minute talk called <strong>Death to the Robot(o)</strong> at EngX, our engineering-led conference.</p>
+    </section>
+
+    <figure class="case-image">
+      <img src="img/lp-type-title.jpg" alt="Slide: Death to the Robot(o). The case for swapping Roboto to a newer, more human font" loading="lazy">
+      <figcaption>The pitch at EngX, our engineering-led conference.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <p>I presented the typeface as an accessibility decision as well as a brand one, looking at three things. <strong>Legibility</strong>: how quickly you can tell an a from an o, or a 1 from an l. <strong>Readability</strong>: size, spacing and colour contrast. <strong>Likeability</strong>: how the font makes people feel about the brand.</p>
+    </section>
+
+    <div class="pull-quote">
+      <p>“Good type design is not just the privilege of big companies.”</p>
+      <cite>Eleni Beveratou, TDC 2026</cite>
+    </div>
+
+    <section class="case-section">
+      <p>Letter width made the biggest difference. Narrow letters are harder to tell apart and make lines feel cramped. Wider letters are easier to scan, which matters on pages full of station names, times and prices.</p>
+    </section>
+
+    <figure class="case-image">
+      <img src="img/lp-type-width.jpg" alt="Our App Store listing set in Roboto on a dark background next to the same listing set in Google Sans on green" loading="lazy">
+      <figcaption>Our App Store listing in Roboto, then in Google Sans.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <p>We chose Google Sans. It is wider and friendlier than Roboto with clearer letter shapes. People already know it from Google Search and Maps, where many of them plan their trips. It is also open source and comes as one variable file for every weight, so there was no licence cost.</p>
+    </section>
+
+    <figure class="case-image">
+      <img src="img/lp-type-why.jpg" alt="Why it matters: modern brand feel, clearer to read, fits the Google world, distinctive and friendly, with Roboto and Google Sans specimens side by side" loading="lazy">
+      <figcaption>Why we chose Google Sans.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <h2>Less pink</h2>
+      <p>I reduced pink to about 5 to 10% of each page at most, so it only calls for attention when it’s needed, like when we want users to take an action.</p>
+      <ul class="rules">
+        <li><span class="swatch" style="background:#DE007B"></span><b>Pink</b> for the main action on the page, such as search, see schedules or plan trip.</li>
+        <li><span class="swatch" style="background:#1a1a1a"></span><b>Dark grey</b> for prices, links and headings.</li>
+        <li><span class="swatch" style="background:#f0f0f3"></span><b>Light grey</b> for hover states, selected rows and badges.</li>
+        <li><span class="swatch" style="background:#734286"></span><b>Transport colours</b> for the routes themselves, easily recognisable for users at a glance.</li>
+      </ul>
+    </section>
+
+    <div class="case-compare">
+      <figure class="compare-item">
+        <figcaption>Before</figcaption>
+        <img style="aspect-ratio:auto" src="img/lp-pink-before.jpg" alt="Before: route options with pink prices, pink badges and pink links" loading="lazy">
+      </figure>
+      <figure class="compare-item">
+        <figcaption class="after">After</figcaption>
+        <img style="aspect-ratio:auto" src="img/lp-pink-after.jpg" alt="After: route options with dark prices and transport colours" loading="lazy">
+      </figure>
+    </div>
+
+    <section class="case-section">
+      <h2>Motion</h2>
+      <p>Rome2Rio is about getting from A to B, so I added motion that gives a sense of movement without getting in the way.</p>
+      <div class="process-steps cols-2">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Scrolling</strong>
+            <span>The hero photo moves more slowly than the page and the search card fades out as you scroll.</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Maps</strong>
+            <span>The map zooms to the trip and the route is drawn stop by stop, numbered to match the itinerary.</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Cards and photos</strong>
+            <span>Cards fade in one after another as you scroll, re-sorting animates them into their new order and the photos in the app banner move slowly.</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Reduced motion</strong>
+            <span>All animation turns off for users who have reduced motion switched on.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <figure class="clip">
+      <video src="img/lp-motion-a2b.mp4" poster="img/lp-motion-a2b.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <img class="still" src="img/lp-motion-a2b.jpg" alt="The A to B page hero and route list" style="display:none;width:100%;border-radius:12px">
+      <figcaption>The A to B page has few photos of its own, so the movement comes from the page itself: the hero photo drifts as you scroll, the app banner photos move slowly and the route options slide in.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <h2>More imagery</h2>
+      <p>The old pages explained how to get somewhere but rarely showed the place. I added destination photos from our place image service, a photo for every stop of an itinerary and hotel photos for each overnight stay. Images are resized to the size they are shown at, so the pages stay fast.</p>
+      <p>The homepage changed the most. Photos are how travellers share where they’ve been, so I put them at the centre. Next to the search, the homepage shows the most visited destinations from where the user is, framed like a camera viewfinder, with how long it takes to get there. From London that starts with Edinburgh, then Paris.</p>
+    </section>
+
+    <figure class="clip">
+      <video src="img/lp-motion-home.mp4" poster="img/lp-motion-home.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <img class="still" src="img/lp-motion-home.jpg" alt="The new homepage with a photo of Edinburgh next to the search" style="display:none;width:100%;border-radius:12px">
+      <figcaption>The new homepage: the photo changes from Edinburgh to Paris, then the page scrolls to the app banner.</figcaption>
+    </figure>
+
+    <figure class="clip">
+      <div class="clip-pair">
+        <div class="phone"><video src="img/lp-motion-phone.mp4" poster="img/lp-motion-phone.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+        <div>
+          <p><strong style="color:#fff">Mobile first.</strong> Every page was designed for phones first, from 375 pixels wide.</p>
+          <p>Long lists of links are folded, side menus become a dropdown above the list and the search card sits under the title.</p>
+        </div>
+      </div>
+      <figcaption>The A to B page on a phone.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <h2>Eight page types, one system</h2>
+      <p>Each page type does a different job, from comparing train times to finding a hotel. I kept the content and section order of every page so we don’t lose any search ranking. I built them all from the same parts: the hero and search card, sticky tabs, the app banner, cards, chips and lists.</p>
+    </section>
+
+    <div class="case-compare">
+      <figure class="compare-item"><figcaption>Before · Rome to Montpellier</figcaption><img src="img/lp-a2b-before.jpg" alt="Before: the Rome to Montpellier page" loading="lazy"></figure>
+      <figure class="compare-item"><figcaption class="after">After</figcaption><img src="img/lp-a2b-after.jpg" alt="After: the Rome to Montpellier page with colour-coded transport options and a map" loading="lazy"></figure>
+      <figure class="compare-item"><figcaption>Before · Airports near London</figcaption><img src="img/lp-airports-before.jpg" alt="Before: the airports near London page" loading="lazy"></figure>
+      <figure class="compare-item"><figcaption class="after">After</figcaption><img src="img/lp-airports-after.jpg" alt="After: the airports near London page with airport cards and a map" loading="lazy"></figure>
+    </div>
+
+    <section class="case-section">
+      <h2>How I built it</h2>
+      <p>I designed in code with Claude Code rather than handing over static mocks. I built the new homepage in our landing page service on its own branch, deployed it to an ephemeral environment and put it behind a backend feature flag, so the team could switch it on with our internal testing tools without touching production. Our team’s Claude skills helped me build against the Rome2Rio Design System, open the pull request and take it through CI checks and code review. Every concept uses the real content of the page, so product and engineering tested a live link rather than a picture of one.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Next steps</h2>
+      <p>The prototypes use the real content from each page, so they are ready to test. We plan to start with the A to B page since it has the most traffic and revenue. We’ll measure clicks to our transport and hotel partners and revenue per visit against the current page. If it performs better, we roll out the other page types.</p>
+    </section>
+
+  </div>
+
+    <div class="next-project">
+      <a href="project-kyc.html" class="nav-prev">
+        <p class="nav-label">← Previous</p>
+        <p class="nav-title">Know your customer</p>
+      </a>
+      <div class="nav-center">
+        <p class="nav-label">Back to portfolio</p>
+        <a href="index.html#work" class="nav-home">Back to work</a>
+      </div>
+      <a href="project-multi-destination.html" class="nav-next">
+        <p class="nav-label">Next →</p>
+        <p class="nav-title">Multi-destination planning</p>
+      </a>
+    </div>
+  <script>
+    // before/after sliders: the range input sets where the after image starts
+    document.querySelectorAll('.ba-frame').forEach(f => {
+      const r = f.querySelector('input');
+      const set = () => f.style.setProperty('--pos', r.value + '%');
+      r.addEventListener('input', set); set();
+    });
+    // clips only play while on screen
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .25 });
+      document.querySelectorAll('.clip video').forEach(v => io.observe(v));
+    }
+  </script>
+</body>
+</html>
