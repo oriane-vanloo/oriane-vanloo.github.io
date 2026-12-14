@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Studio – case study · Oriane Van Loo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PG306KSZLY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PG306KSZLY');
+  </script>
+  <style>
+    /* ─── Additions for this case study only: before/after flow, tool walkthrough, small screens ─── */
+    .outcome-num { color: var(--project-accent-dark); }
+
+    .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.5rem 0 0; }
+    .flow-col { background: var(--card); border: 2px solid var(--fg); border-radius: 16px; box-shadow: var(--shadow-sm); padding: 1.25rem 1.35rem; }
+    .flow-col.after li::before { content: '✓'; background: var(--project-accent-bg); color: var(--project-accent-dark); font-size: .8rem; }
+    .flow-col h3 { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .75rem; }
+    .flow-col ol { list-style: none; display: grid; gap: .45rem; counter-reset: f; }
+    .flow-col li { counter-increment: f; font-size: .9rem; line-height: 1.5; display: flex; gap: .6rem; }
+    .flow-col li::before { content: counter(f); flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--fg); background: #fff; font-size: .72rem; font-weight: 700; display: grid; place-items: center; }
+    .flow-col .loop { margin-top: .75rem; font-size: .8rem; font-weight: 600; opacity: .8; }
+
+    .walk { margin: 3rem -2rem; background: #0A0111; border-radius: 20px; border: 2px solid var(--fg); box-shadow: var(--shadow); padding: 1.75rem; }
+    .walk-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.1rem; }
+    .walk-tabs button { font: inherit; font-size: .8rem; font-weight: 600; color: #fff; background: transparent; border: 2px solid rgba(255,253,245,.35); border-radius: 999px; padding: .4rem .95rem; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+    .walk-tabs button:hover { border-color: #fff; }
+    .walk-tabs button[aria-selected="true"] { background: var(--project-accent-bg); border-color: var(--project-accent-bg); color: var(--fg); }
+    .walk-tabs button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .walk-panel video { width: 100%; display: block; border-radius: 12px; aspect-ratio: 1280 / 600; object-fit: cover; object-position: top; background: #0A0111; }
+    .walk-bar { height: 3px; border-radius: 3px; background: rgba(255,253,245,.15); margin-top: .75rem; overflow: hidden; }
+    .walk-bar span { display: block; height: 100%; width: 0; background: var(--project-accent-bg); }
+
+    /* slides 7–11: the phone swaps between brands */
+    .fade-stack { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #fff; }
+    .fade-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+    .fade-stack img.on { opacity: 1; }
+
+    /* slides 29–30: the feed columns scroll past the profile */
+    .feed-stage { --h: 560px; height: var(--h); display: grid; grid-template-columns: 1fr 1.35fr 1fr; grid-template-rows: var(--h); gap: 1rem; max-width: 680px; margin: 0 auto; overflow: hidden; border-radius: 12px; }
+    .feed-col { display: grid; gap: .6rem; align-content: start; align-self: start; animation: feed-down 18s ease-in-out infinite alternate; }
+    .feed-col.up { animation-name: feed-up; }
+    .feed-col img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; display: block; }
+    @keyframes feed-down { from { transform: translateY(calc(-100% + var(--h))); } to { transform: translateY(0); } }
+    @keyframes feed-up { from { transform: translateY(0); } to { transform: translateY(calc(-100% + var(--h))); } }
+    .feed-phone { border: 6px solid #2a2333; border-radius: 30px; overflow: hidden; background: #000; align-self: center; height: calc(var(--h) - 1rem); }
+    .feed-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .walk-panel p { color: rgba(255,253,245,0.86); font-size: .9rem; line-height: 1.7; margin-top: .9rem; text-align: center; }
+    .walk-panel[hidden] { display: none; }
+
+    @media (max-width: 768px) {
+      .feed-stage { --h: 400px; gap: .5rem; grid-template-columns: 1fr 1.7fr 1fr; }
+      .feed-phone { border-width: 4px; border-radius: 22px; }
+      .flow { grid-template-columns: 1fr; }
+      .walk { margin: 2rem 0; padding: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .feed-col { animation: none; }
+      .fade-stack img { transition: none; }
+    }
+  </style>
+</head>
+<body style="--project-accent-bg: #53DB81; --project-accent-dark: #115427;">
+  <nav>
+    <a href="index.html" class="nav-logo">Oriane<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="project-hero">
+    <div class="hero-inner">
+      <a href="index.html#work" class="back-link">Back to work</a>
+      <p class="project-company">Rome2Rio · Hackathon 2026</p>
+      <h1 class="project-title">Social <em>Studio</em></h1>
+      <p class="project-lead">Every social post at Rome2Rio went through an agency: a brief, a wait, then rounds of feedback. In a hack week I built Social Studio, a tool that turns a marketing brief into on-brand social posts in minutes, so marketing spends less time and money on the back and forth.</p>
+      <div class="project-tags">
+        <span class="project-tag">Internal tool</span>
+        <span class="project-tag">Brand</span>
+        <span class="project-tag">Prototyping</span>
+        <span class="project-tag">Hackathon</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="case-body">
+
+    <div class="role-strip">
+      <div class="role-cell">
+        <p class="role-cell-label">My role</p>
+        <p class="role-cell-value">Designer and builder</p>
+      </div>
+      <div class="role-cell">
+        <p class="role-cell-label">Timeline</p>
+        <p class="role-cell-value">One hack week, October 2026</p>
+      </div>
+      <div class="role-cell">
+        <p class="role-cell-label">For</p>
+        <p class="role-cell-value">The marketing team</p>
+      </div>
+    </div>
+
+    <figure class="case-image">
+      <img src="img/ss-cover.jpg" alt="Social Studio on a laptop: format, layout and visual controls on the left, an Instagram post reading 'Your next adventure starts here' in the middle, and contrast checks and export on the right" loading="lazy">
+      <figcaption>Social Studio, built during Hackathon Seven.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <h2>The problem</h2>
+      <p>To publish a post, marketing wrote a brief, sent it to our agency and waited for drafts. Then came the feedback rounds: the headline is too long, the logo is in the wrong place, the photo is cropped wrong for Stories. Each round cost days and agency fees.</p>
+      <p>When I looked at what we were actually asking for, most of it was the same few things every time: route maps, headline frames, stat frames, app screenshots and partner logos. That work is repeatable, and repeatable work can be a tool.</p>
+      <div class="flow">
+        <div class="flow-col">
+          <h3>Before</h3>
+          <ol>
+            <li>Marketing writes a brief</li>
+            <li>The agency designs drafts</li>
+            <li>Marketing sends feedback</li>
+            <li>The agency sends new drafts</li>
+          </ol>
+          <p class="loop">↻ Repeat steps 3 and 4 until it’s right</p>
+        </div>
+        <div class="flow-col after">
+          <h3>With Social Studio</h3>
+          <ol>
+            <li>Marketing picks a format, a photo and a colour pairing</li>
+            <li>Marketing writes the copy</li>
+            <li>The tool checks contrast and exports</li>
+          </ol>
+          <p class="loop">The agency focuses on video and photography</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>The impact</h2>
+      <p>Social Studio takes care of the repeatable layer, so the agency and freelancers can spend their time on work that needs real craft, such as video and photo shoots.</p>
+      <div class="outcomes-grid">
+        <div class="outcome-cell">
+          <span class="outcome-num">A$44k</span>
+          <p class="outcome-label">Estimated saving on agency design spend</p>
+        </div>
+        <div class="outcome-cell">
+          <span class="outcome-num">Minutes</span>
+          <p class="outcome-label">From brief to post, instead of days of feedback rounds</p>
+        </div>
+        <div class="outcome-cell">
+          <span class="outcome-num">14</span>
+          <p class="outcome-label">Approved colour pairings, so every post stays on brand</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pull-quote">
+      <p>“Not everything can be templated.” Yes, but most of what we were paying for could.</p>
+      <cite>From the hackathon pitch</cite>
+    </div>
+
+    <section class="case-section">
+      <h2>What good travel social looks like</h2>
+      <p>Before designing the tool I looked at travel brands that do social well, like AllTrails, Intrepid and Beautiful Destinations. Their posts look different every time, but they follow the same few rules.</p>
+    </section>
+
+    <figure class="case-image">
+      <img src="img/ss-inspiration.jpg" alt="Instagram posts from AllTrails, Intrepid Travel and Beautiful Destinations on three phones" loading="lazy">
+      <figcaption>Inspiration sent by the Marketing team.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <p><strong>The photo comes first.</strong> We sell dreams, so the photo should make people want to be there before they read a word. <strong>The headline is short</strong>, one idea only, and never competes with the photo. <strong>The copy sits where the photo is quiet</strong>, so the important part of the photo stays clear.</p>
+    </section>
+
+    <figure class="case-image">
+      <div class="fade-stack" data-interval="2800">
+        <img class="on" src="img/ss-anatomy.jpg" alt="An AllTrails post labelled with its headline, body copy and visual" loading="lazy">
+        <img src="img/ss-anatomy2.jpg" alt="" loading="lazy">
+        <img src="img/ss-anatomy3.jpg" alt="" loading="lazy">
+        <img src="img/ss-anatomy4.jpg" alt="" loading="lazy">
+        <img src="img/ss-anatomy5.jpg" alt="" loading="lazy">
+      </div>
+      <figcaption>Different brands, the same three rules: photo, headline and copy.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <h2>A set of building blocks</h2>
+      <p>I turned those rules into a small set of building blocks. Marketing combines them, so every post feels different but is still clearly Rome2Rio.</p>
+      <p><strong>Colour pairings.</strong> Like Spotify, Google and Mailchimp, we now have a set of colour pairings that always work together. Each one sets the background, accent and text colours and is checked for contrast. It also keeps our pink to the 5 to 10% of the design it was always meant for.</p>
+    </section>
+
+    <figure class="case-image">
+      <img src="img/ss-colours.jpg" alt="Fourteen marketing colour pairings such as Rose, Coral, Sand, Sage, Mint, Diver, Grape and Brandy, each with its contrast ratio" loading="lazy">
+      <figcaption>The new marketing colours, each with its contrast rating.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <p><strong>Gradients for busy photos.</strong> Each pairing comes with a gradient in its own colour. When a photo is busy, the gradient keeps the text readable, so we don’t have to move the copy or pick a different photo.</p>
+    </section>
+
+    <figure class="case-image">
+      <img src="img/ss-gradient.jpg" alt="The same Osaka post twice: without a gradient the text contrast is 4.3:1, with a 65% gradient it is 6.3:1" loading="lazy">
+      <figcaption>Turning up the gradient takes the text from 4.3:1 to 6.3:1.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <p><strong>Split layout.</strong> Some posts are about the message rather than the mood, such as travel tips, routes and how-tos. The split layout gives the text its own block in the pairing colour, while the photo still sets the scene.</p>
+    </section>
+
+    <figure class="case-image">
+      <img src="img/ss-split.jpg" alt="A split post: a photo of Shibuya at night above a sand coloured block with the headline 'Japan, the essentials'" loading="lazy">
+      <figcaption>The split layout, for posts where the text matters most.</figcaption>
+    </figure>
+
+    <figure class="case-image">
+      <img src="img/ss-bricks.jpg" alt="An Instagram Story labelled with its headline, visual and footer with the Rome2Rio logo and link" loading="lazy">
+      <figcaption>Every post is built from a visual, a headline and a footer.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <h2>The tool</h2>
+      <p>Social Studio is a single web page that runs in the browser, with no install and no login. Marketing goes through five steps, from the left of the screen to the right.</p>
+    </section>
+
+    <figure class="walk">
+      <div class="walk-tabs" role="tablist" aria-label="Social Studio steps">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">1. Format</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">2. Visual and layout</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">3. Colour and type</button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">4. Copy</button>
+        <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">5. Contrast and export</button>
+      </div>
+      <div class="walk-panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <video src="img/ss-step-format.mp4" poster="img/ss-tool-format.jpg" muted playsinline preload="metadata" aria-label="Screen recording: choosing the format in Social Studio"></video>
+        <p>Pick where the post will go: Instagram feed, Story, LinkedIn or square. The canvas changes to the exact size for that channel.</p>
+      </div>
+      <div class="walk-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <video src="img/ss-step-visual.mp4" poster="img/ss-tool-visual.jpg" muted playsinline preload="none" aria-label="Screen recording: choosing the layout and background in Social Studio"></video>
+        <p>Choose a full-bleed or split layout, then a background: a photo, gradient, solid colour, route map or app screenshot. A photo credit can be added on the image.</p>
+      </div>
+      <div class="walk-panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <video src="img/ss-step-colour.mp4" poster="img/ss-tool-colour.jpg" muted playsinline preload="none" aria-label="Screen recording: choosing a colour pairing and headline size in Social Studio"></video>
+        <p>Choose one of the approved colour pairings, then set the headline size, alignment and position to suit the photo.</p>
+      </div>
+      <div class="walk-panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <video src="img/ss-step-copy.mp4" poster="img/ss-tool-copy.jpg" muted playsinline preload="none" aria-label="Screen recording: adding a tag, headline and supporting line in Social Studio"></video>
+        <p>Add a tag, a headline and a supporting line. Words in *asterisks* are highlighted in the accent colour. The route, logo and link can be turned on or off.</p>
+      </div>
+      <div class="walk-panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+        <video src="img/ss-step-contrast.mp4" poster="img/ss-tool-contrast.jpg" muted playsinline preload="none" aria-label="Screen recording: the contrast check and export in Social Studio"></video>
+        <p>The tool checks that the text is readable on its background, including on photos, and warns you before you export if it isn’t.</p>
+      </div>
+      <div class="walk-bar" aria-hidden="true"><span></span></div>
+    </figure>
+
+    <section class="case-section">
+      <p>Later in the week I added video. Marketing can upload footage or a screen recording of the app, and the tool writes the captions. Speech recognition runs in the browser, so the audio never leaves the computer, and the video is exported with captions and sound.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Made with Social Studio</h2>
+      <p>Every post below was made in the tool, without the agency. One idea becomes a Story, a feed post and a LinkedIn post in a few minutes.</p>
+    </section>
+
+    <figure class="case-image">
+      <img src="img/ss-post-offline.jpg" alt="An offline mode campaign as an Instagram Story, an Instagram post and a LinkedIn post, all reading 'No Wi-Fi? No problem.' or 'Head in the clouds, plans on the ground.'" loading="lazy">
+      <figcaption>An app offline mode campaign across Story, feed and LinkedIn.</figcaption>
+    </figure>
+
+    <figure class="case-image">
+      <img src="img/ss-post-eurotrip.jpg" alt="A London, Paris, Rome and Lisbon Eurotrip post as a Story, a feed post and a LinkedIn post" loading="lazy">
+      <figcaption>A Eurotrip post with a route map, for travellers and for LinkedIn.</figcaption>
+    </figure>
+
+    <figure class="case-image">
+      <div class="feed-stage" role="img" aria-label="The Rome2Rio Instagram profile with a grid of posts made in Social Studio, between two columns of posts that scroll past">
+        <div class="feed-col">
+          <img src="img/ss-post-1.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-2.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-3.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-4.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-5.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-6.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-7.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-8.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-9.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-10.jpg" alt="" loading="lazy">
+        </div>
+        <div class="feed-phone"><img src="img/ss-feed-profile.jpg" alt="" loading="lazy"></div>
+        <div class="feed-col up">
+          <img src="img/ss-post-1.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-2.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-3.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-4.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-5.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-6.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-7.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-8.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-9.jpg" alt="" loading="lazy">
+          <img src="img/ss-post-10.jpg" alt="" loading="lazy">
+        </div>
+      </div>
+      <figcaption>What our Instagram feed could look like.</figcaption>
+    </figure>
+
+    <section class="case-section">
+      <h2>What I learned</h2>
+      <p>The tool was the easy part. The work that mattered was deciding the rules first: which colours work together, where the text goes and when to use a gradient. Once the rules were clear, the tool could follow them every time, and marketing doesn’t need to know them by heart.</p>
+      <p>The hackathon was also a reminder that design can fix a process as well as a product. The best way to make the case was to build something marketing could use the next morning.</p>
+    </section>
+
+  </div>
+
+    <div class="next-project">
+      <a href="project-multi-destination.html" class="nav-prev">
+        <p class="nav-label">← Previous</p>
+        <p class="nav-title">Multi-destination planning</p>
+      </a>
+      <div class="nav-center">
+        <p class="nav-label">Back to portfolio</p>
+        <a href="index.html#work" class="nav-home">Back to work</a>
+      </div>
+      <a href="project-hitch-2-0.html" class="nav-next">
+        <p class="nav-label">Next →</p>
+        <p class="nav-title">Hitch 2.0 design system</p>
+      </a>
+    </div>
+  <script>
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // tool walkthrough: each step's screen recording plays, then moves on to the next step
+    (() => {
+      const walk = document.querySelector('.walk');
+      const tabs = [...walk.querySelectorAll('[role=tab]')];
+      const bar = walk.querySelector('.walk-bar span');
+      const video = t => document.getElementById(t.getAttribute('aria-controls')).querySelector('video');
+      let inView = false;
+      const play = t => { const v = video(t); if (inView && !calm) { v.preload = 'auto'; v.play().catch(() => {}); } };
+      const select = t => {
+        tabs.forEach(x => {
+          const on = x === t;
+          x.setAttribute('aria-selected', on);
+          x.tabIndex = on ? 0 : -1;
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+          const v = video(x);
+          if (on) { v.currentTime = 0; play(x); } else v.pause();
+        });
+        const next = tabs[(tabs.indexOf(t) + 1) % tabs.length];
+        video(next).preload = 'auto';
+      };
+      tabs.forEach(t => {
+        const v = video(t);
+        v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
+        v.addEventListener('ended', () => select(tabs[(tabs.indexOf(t) + 1) % tabs.length]));
+        if (calm) v.controls = true;
+      });
+      new IntersectionObserver(([e]) => {
+        inView = e.isIntersecting;
+        const t = tabs.find(x => x.getAttribute('aria-selected') === 'true');
+        inView ? play(t) : video(t).pause();
+      }, { threshold: .4 }).observe(walk);
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t));
+        t.addEventListener('keydown', e => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          const n = tabs[(i + d + tabs.length) % tabs.length];
+          select(n); n.focus();
+        });
+      });
+    })();
+
+    // brand posts cross-fade while on screen
+    document.querySelectorAll('.fade-stack').forEach(st => {
+      if (calm) return;
+      const imgs = [...st.querySelectorAll('img')];
+      let i = 0, timer = null;
+      const tick = () => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); };
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !timer) { imgs.forEach(im => im.loading = 'eager'); timer = setInterval(tick, +st.dataset.interval); }
+        else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+      }, { threshold: .3 }).observe(st);
+    });
+
+    // feed columns only move while on screen
+    const feed = document.querySelector('.feed-stage');
+    if (feed) new IntersectionObserver(([e]) => feed.querySelectorAll('.feed-col').forEach(c => c.style.animationPlayState = e.isIntersecting ? 'running' : 'paused')).observe(feed);
+  </script>
+</body>
+</html>
